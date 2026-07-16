@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G-STUDIO MEDIA - Actu Gaming & Tech</title>
+  <meta name="description" content="Découvrez les dernières actus tech, IA, gaming et tendances réseaux sociaux sur G-STUDIO MEDIA.">
+  
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00f2fe">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION
+       ========================================== -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <img src="assets/logo.png" alt="G-STUDIO Logo" style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px;"> G-STUDIO MEDIA
+      </a>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#accueil" class="nav-link active"><i data-lucide="home"></i> Accueil</a></li>
+          <li><a href="#feed" class="nav-link" id="nav-gaming"><i data-lucide="gamepad-2"></i> Gaming</a></li>
+          <li><a href="#feed" class="nav-link" id="nav-tech"><i data-lucide="cpu"></i> Technologie</a></li>
+          <li><a href="#feed" class="nav-link" id="nav-videos"><i data-lucide="play-circle"></i> Vidéos</a></li>
+          <li><a href="#feed" class="nav-link" id="nav-favoris"><i data-lucide="bookmark"></i> Favoris</a></li>
+          <li>
+            <button class="nav-link" id="install-pwa-btn" style="display:none; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); background: transparent; cursor: pointer;">
+              <i data-lucide="download"></i> Installer l'App
+            </button>
+          </li>
+          <li>
+            <button class="nav-cta admin-only-btn" onclick="openCreatorDashboard()" style="display: none;">
+              <i data-lucide="plus-circle"></i> Publier
+            </button>
+          </li>
+          <li>
+            <button class="nav-link" id="login-btn" onclick="openLoginModal()" style="border: 1px solid var(--border-color); color: var(--text-secondary); background: transparent; cursor: pointer;">
+              <i data-lucide="lock"></i> Admin
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       BREAKING NEWS TICKER
+       ========================================== -->
+  <div class="ticker-wrap">
+    <div class="ticker-title">Flash Info</div>
+    <div class="ticker-content" id="breaking-ticker">
+      <!-- Will be filled by JavaScript -->
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HERO SECTION
+       ========================================== -->
+  <section class="hero" id="accueil">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>L'Actualité <span class="gradient-text">Gaming & Tech</span> Décryptée</h1>
+        <p>Le média nouvelle génération taillé pour TikTok, Facebook et le web. Ne manquez plus rien de l'actualité des jeux vidéo, de la tech et du futur de la technologie.</p>
+        
+        <div class="hero-buttons">
+          <a href="#feed" class="btn btn-primary"><i data-lucide="compass"></i> Explorer le Flux</a>
+          <button class="btn btn-secondary" onclick="openCreatorDashboard()"><i data-lucide="edit-3"></i> Mode Créateur</button>
+        </div>
+        
+        <div class="social-badges-container">
+          <div class="social-badges-title">Rejoignez la communauté</div>
+          <div class="social-badges">
+            <a href="https://www.tiktok.com/@savadqzn445?_r=1&_t=ZN-983YusZrk2Q" target="_blank" class="social-badge tiktok">
+              <i data-lucide="music-2"></i> TikTok
+            </a>
+            <a href="https://x.com/GaffarSavadogo" target="_blank" class="social-badge facebook">
+              <i data-lucide="twitter"></i> X (Twitter)
+            </a>
+            <a href="https://www.reddit.com/u/Round_Engineer_2375/s/Yzgwp8lqYc" target="_blank" class="social-badge youtube" style="border-color: #ff4500; color: #ff4500;">
+              <i data-lucide="message-circle"></i> Reddit
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Featured Post Card (Hero Highlight) -->
+      <div class="hero-feature" id="hero-featured-card">
+        <!-- Will be filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MAIN MEDIA FEED (GRID + CONTROLS)
+       ========================================== -->
+  <section class="feed-section" id="feed">
+    <div class="container">
+      <div class="feed-header">
+        <div class="section-title">
+          <h2>Flux Média Interactif</h2>
+          <p>Explorez nos derniers posts, critiques et vidéos gaming/tech</p>
+        </div>
+        
+        <!-- Controls (Search + Category Filter) -->
+        <div class="feed-controls">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-input" placeholder="Rechercher un article, un jeu, une actu...">
+          </div>
+          
+          <div class="filter-tags" id="category-filters">
+            <button class="tag-btn active" data-filter="all">Tous</button>
+            <button class="tag-btn" data-filter="gaming">Gaming</button>
+            <button class="tag-btn" data-filter="tech">Technologie</button>
+            <button class="tag-btn" data-filter="actu">Actu/Dernière Minute</button>
+            <button class="tag-btn" data-filter="videos">Vidéos</button>
+            <button class="tag-btn" data-filter="favoris" style="border-color: var(--neon-yellow); color: var(--neon-yellow);">Favoris ⭐</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Feed Grid -->
+      <div class="feed-grid" id="media-feed-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SOCIAL HUB & METRICS
+       ========================================== -->
+  <section class="social-section" id="social-hub">
+    <div class="container">
+      <div class="section-title" style="text-align: center; margin-bottom: 3rem;">
+        <h2>Présence Sociale & Viralité</h2>
+        <p>Retrouvez nos formats courts créés spécifiquement pour chaque plateforme</p>
+      </div>
+      
+      <div class="social-grid">
+        <!-- TikTok Widget -->
+        <div class="social-card tiktok-card">
+          <div class="social-icon-wrapper">
+            <i data-lucide="music-2"></i>
+          </div>
+          <div class="social-stats" id="tiktok-stats">125K</div>
+          <h3>Abonnés TikTok</h3>
+          <p>Analyses rapides, astuces de setup et résumés tech de 60 secondes en vidéo verticale.</p>
+          <a href="https://www.tiktok.com/@savadqzn445?_r=1&_t=ZN-983YusZrk2Q" target="_blank" class="btn btn-secondary btn-social-follow">
+            <i data-lucide="external-link"></i> Regarder sur TikTok
+          </a>
+        </div>
+        
+        <!-- X / Twitter Widget -->
+        <div class="social-card facebook-card" style="--border-color: rgba(29, 161, 242, 0.3);">
+          <div class="social-icon-wrapper" style="color: #1da1f2;">
+            <i data-lucide="twitter"></i>
+          </div>
+          <div class="social-stats" id="facebook-stats" style="background: linear-gradient(90deg, #fff, #1da1f2); -webkit-background-clip: text;">48K</div>
+          <h3>Abonnés X</h3>
+          <p>Débats, actualités au jour le jour, sondages gaming et grands formats communautaires.</p>
+          <a href="https://x.com/GaffarSavadogo" target="_blank" class="btn btn-secondary btn-social-follow">
+            <i data-lucide="external-link"></i> Visiter le profil X
+          </a>
+        </div>
+        
+        <!-- Reddit Widget -->
+        <div class="social-card youtube-card" style="--border-color: rgba(255, 69, 0, 0.3);">
+          <div class="social-icon-wrapper" style="color: #ff4500;">
+            <i data-lucide="message-circle"></i>
+          </div>
+          <div class="social-stats" id="twitch-stats" style="background: linear-gradient(90deg, #fff, #ff4500); -webkit-background-clip: text;">12K</div>
+          <h3>Membres Reddit</h3>
+          <p>Discussions approfondies sur les dernières sorties hardware et sessions de jeu.</p>
+          <a href="https://www.reddit.com/u/Round_Engineer_2375/s/Yzgwp8lqYc" target="_blank" class="btn btn-secondary btn-social-follow">
+            <i data-lucide="external-link"></i> Rejoindre la commu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       NEWSLETTER SIGNUP
+       ========================================== -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box">
+        <h2>Restez Branché</h2>
+        <p>Recevez chaque lundi un condensé des actualités technologiques de pointe et des sorties de jeux vidéo à ne pas rater.</p>
+        <form class="newsletter-form" id="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+          <input type="email" placeholder="Votre adresse e-mail" required>
+          <button type="submit" class="btn btn-primary"><i data-lucide="mail"></i> S'abonner</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" style="font-size: 1.8rem; margin-bottom: 1rem;">
+            <img src="assets/logo.png" alt="G-STUDIO Logo" style="width: 40px; height: 40px;"> G-STUDIO MEDIA
+          </a>
+          <p>Le média d'actualité technologique et gaming adapté aux codes de diffusion modernes. Téléchargez notre application PWA !</p>
+          <div class="footer-social-links">
+            <a href="https://www.tiktok.com/@savadqzn445?_r=1&_t=ZN-983YusZrk2Q" class="footer-social-link"><i data-lucide="music-2"></i></a>
+            <a href="https://x.com/GaffarSavadogo" class="footer-social-link"><i data-lucide="twitter"></i></a>
+            <a href="https://www.reddit.com/u/Round_Engineer_2375/s/Yzgwp8lqYc" class="footer-social-link"><i data-lucide="message-circle"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Catégories</h4>
+          <ul>
+            <li><a href="#feed" onclick="filterCategory('gaming')">Jeux Vidéo / Gaming</a></li>
+            <li><a href="#feed" onclick="filterCategory('tech')">Nouvelles Technologies</a></li>
+            <li><a href="#feed" onclick="filterCategory('actu')">Dernières Actualités</a></li>
+            <li><a href="#feed" onclick="filterCategory('videos')">Chroniques Vidéos</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>À Propos</h4>
+          <ul>
+            <li><a href="#">Équipe Rédactionnelle</a></li>
+            <li><a href="#">Partenariats & Pub</a></li>
+            <li><a href="#">Mentions Légales</a></li>
+            <li><a href="#" onclick="openCreatorDashboard()">Espace Créateur</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          &copy; 2026 G-STUDIO MEDIA. Tous droits réservés. Créé pour le Gaming & la Tech.
+        </div>
+        <div class="footer-legal-links">
+          <a href="#">Confidentialité</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODALS (POPUPS INTERACTIVES)
+       ========================================== -->
+  
+  <!-- 1. MODAL ARTICLE COMPLET -->
+  <div class="modal-overlay" id="article-modal">
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeModal('article-modal')">
+        <i data-lucide="x"></i>
+      </button>
+      <img src="" alt="Cover image" class="modal-header-img" id="modal-art-image">
+      <div class="modal-content">
+        <div class="modal-meta">
+          <span class="modal-tag" id="modal-art-tag">Gaming</span>
+          <span class="modal-date" id="modal-art-date">15 Juillet 2026</span>
+          <span class="modal-author" id="modal-art-author"><i data-lucide="user"></i> Rédac CyberPulse</span>
+        </div>
+        <h2 class="modal-title" id="modal-art-title">Titre de l'article</h2>
+        <div class="modal-body-text" id="modal-art-body">
+          <!-- Text dynamically loaded -->
+        </div>
+        <div class="form-actions" style="margin-bottom: 2rem;">
+          <button class="btn btn-secondary" onclick="shareSocial('twitter')"><i data-lucide="twitter"></i> Partager sur X</button>
+          <button class="btn btn-secondary" id="art-bookmark-btn" onclick="toggleBookmarkModal('article')"><i data-lucide="bookmark"></i> Sauvegarder</button>
+        </div>
+        
+        <!-- Comments Section -->
+        <div class="comments-section">
+          <h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Commentaires</h3>
+          <div class="comments-list" id="modal-art-comments-list">
+            <!-- Comments loaded by JS -->
+          </div>
+          <form class="comment-form" onsubmit="handleCommentSubmit(event, 'article')">
+            <input type="text" id="art-comment-pseudo" placeholder="Votre Pseudo" required style="width: 100%; margin-bottom: 0.5rem; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px;">
+            <textarea id="art-comment-text" placeholder="Écrivez un commentaire..." required style="width: 100%; margin-bottom: 0.5rem; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px; resize: vertical;"></textarea>
+            <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Commenter</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MODAL LECTEUR VIDÉO -->
+  <div class="modal-overlay" id="video-modal">
+    <div class="modal-container video-modal-container">
+      <button class="modal-close" onclick="closeModal('video-modal')">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="video-player-wrapper">
+        <!-- Custom local or embedded video player -->
+        <video id="custom-video-player" controls poster="">
+          <source src="" type="video/mp4">
+          Votre navigateur ne prend pas en charge la balise vidéo.
+        </video>
+      </div>
+      <div class="video-info-panel">
+        <div class="modal-meta" style="justify-content: space-between;">
+          <div>
+            <span class="modal-tag" id="modal-vid-tag">Vidéo</span>
+            <span class="modal-date" id="modal-vid-date">Aujourd'hui</span>
+          </div>
+          <button class="btn btn-secondary" id="vid-bookmark-btn" onclick="toggleBookmarkModal('video')" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;"><i data-lucide="bookmark" style="width:14px; height:14px;"></i> Favori</button>
+        </div>
+        <h3 class="modal-title" id="modal-vid-title" style="font-size: 1.4rem; margin-bottom: 0.5rem;">Titre de la vidéo</h3>
+        <p id="modal-vid-description" style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 2rem;">Description de la vidéo</p>
+        
+        <!-- Comments Section -->
+        <div class="comments-section">
+          <h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; font-size: 1.1rem;">Commentaires</h3>
+          <div class="comments-list" id="modal-vid-comments-list" style="max-height: 200px; overflow-y: auto; margin-bottom: 1rem;">
+            <!-- Comments loaded by JS -->
+          </div>
+          <form class="comment-form" onsubmit="handleCommentSubmit(event, 'video')">
+            <input type="text" id="vid-comment-pseudo" placeholder="Votre Pseudo" required style="width: 100%; margin-bottom: 0.5rem; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px;">
+            <textarea id="vid-comment-text" placeholder="Écrivez un commentaire..." required style="width: 100%; margin-bottom: 0.5rem; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px; resize: vertical;" rows="2"></textarea>
+            <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Commenter</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MODAL TABLEAU DE BORD CRÉATEUR / PUBLISHER -->
+  <div class="modal-overlay" id="dashboard-modal">
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeModal('dashboard-modal')">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="dashboard-container">
+        <div class="dashboard-header">
+          <h2><i data-lucide="layout-dashboard" style="color: var(--neon-cyan); vertical-align: middle;"></i> Espace Créateur G-STUDIO</h2>
+          <span class="modal-tag" style="background: rgba(0, 242, 254, 0.15)">Live Mode</span>
+        </div>
+        
+        <div class="dashboard-tabs">
+          <button class="dashboard-tab-btn active" id="tab-btn-article" onclick="switchDashboardTab('article')">Nouvel Article</button>
+          <button class="dashboard-tab-btn" id="tab-btn-video" onclick="switchDashboardTab('video')">Nouvelle Vidéo</button>
+        </div>
+
+        <!-- Form Creator -->
+        <form class="dashboard-form" id="creator-form" onsubmit="handlePostCreation(event)">
+          <input type="hidden" id="post-type" value="article">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="post-title">Titre du post *</label>
+              <input type="text" id="post-title" placeholder="Ex: PS6, nouveautés matériel..." required>
+            </div>
+            
+            <div class="form-group">
+              <label for="post-category">Catégorie *</label>
+              <select id="post-category" required>
+                <option value="gaming">Gaming</option>
+                <option value="tech">Technologie</option>
+                <option value="actu">Actu / Dernière Minute</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="post-image">URL de l'image de couverture</label>
+              <input type="url" id="post-image" placeholder="https://images.unsplash.com/... (ou vide pour défaut)">
+            </div>
+            
+            <div class="form-group" id="video-url-group" style="display: none;">
+              <label for="post-video">URL de la Vidéo (MP4)</label>
+              <input type="url" id="post-video" placeholder="https://assets.mixkit.co/... (ou vide pour défaut)">
+            </div>
+            
+            <div class="form-group" id="read-time-group">
+              <label for="post-read-time">Temps de lecture estimé</label>
+              <input type="text" id="post-read-time" placeholder="Ex: 5 min">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="post-excerpt">Résumé / Accroche TikTok-FB *</label>
+            <input type="text" id="post-excerpt" placeholder="Texte accrocheur court pour susciter le clic..." required>
+          </div>
+
+          <div class="form-group" id="content-body-group">
+            <label for="post-content">Contenu complet de l'article *</label>
+            <textarea id="post-content" rows="6" placeholder="Écrivez le contenu détaillé ici (supporte le HTML simple)..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('dashboard-modal')">Annuler</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit-post"><i data-lucide="check"></i> Publier sur le flux</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MODAL LOGIN ADMIN -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-container" style="max-width: 400px; padding: 2.5rem;">
+      <button class="modal-close" onclick="closeModal('login-modal')"><i data-lucide="x"></i></button>
+      <h2 style="margin-bottom: 1.5rem; text-align: center; font-family: var(--font-display);">Connexion Administrateur</h2>
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Email Firebase</label>
+          <input type="email" id="login-email" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label>Mot de passe</label>
+          <input type="password" id="login-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" id="btn-login-submit">Se connecter</button>
+        <div id="login-error" class="form-error"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Trigger Floating Button to Admin Panel -->
+  <button class="admin-trigger-btn admin-only-btn" onclick="openCreatorDashboard()" title="Ajouter du contenu (Espace Créateur)" style="display: none;">
+    <i data-lucide="sliders"></i>
+  </button>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>

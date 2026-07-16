@@ -1,0 +1,21 @@
+{
+  "name": "G-STUDIO MEDIA",
+  "short_name": "G-STUDIO",
+  "description": "L'actualité Gaming & Tech décryptée.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#06070d",
+  "theme_color": "#00f2fe",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
